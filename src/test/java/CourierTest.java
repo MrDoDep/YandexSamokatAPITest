@@ -48,9 +48,11 @@ public class CourierTest {
 
     }
 //Создание двух одинаковых курьеров
+public static String courierData = "{\"login\":\"Малинка\", \"password\":\"pass123\", \"firstName\":\"Брусника\"}";
+public static String loginRequest = "{\"login\": \"Малинка\", \"password\": \"pass123\"}";
     @Test
     public void createDuplicateCourier() {
-        String courierData = "{\"login\":\"Комрон\", \"password\":\"pass123\", \"firstName\":\"Ivan\"}";
+
         given()
                 .header("Content-Type", "application/json")
                 .and()
@@ -67,11 +69,13 @@ public class CourierTest {
                 .then().statusCode(409)
                 .body("message", equalTo("Этот логин уже используется. Попробуйте другой."));
 
+
         int courierId = given()
                 .header("Content-type", "application/json")
-                .body("{\"login\":\"Комрон\", \"password\":\"pass123\"}")
+                .body(loginRequest)
                 .post("/api/v1/courier/login")
                 .then()
+                .log().all()
                 .extract().path("id");
 
         given()
